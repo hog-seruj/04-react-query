@@ -16,9 +16,12 @@ const moviesInstance = axios.create({
   },
 });
 
-export const fetchMovies = async (movie: string): Promise<Movie[]> => {
+export const fetchMovies = async (
+  movie: string,
+  page: number
+): Promise<MovieHttpResponse> => {
   const response = await moviesInstance.get<MovieHttpResponse>('/movie', {
-    params: { query: movie },
+    params: { query: movie, page },
   });
-  return response.data.results;
+  return response.data;
 };
